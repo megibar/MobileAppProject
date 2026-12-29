@@ -29,6 +29,7 @@ class MarketApiService {
     required String name,
     required String email,
     required String password,
+    String role = 'buyer',
   }) async {
     final uri = Uri.parse('$baseUrl/register');
     final response = await http
@@ -42,6 +43,7 @@ class MarketApiService {
             'name': name,
             'email': email,
             'password': password,
+            'role': role.trim().toLowerCase(),
           }),
         )
         .timeout(const Duration(seconds: 10));

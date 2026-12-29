@@ -231,20 +231,23 @@ class _HomeScreenState extends State<HomeScreen> {
                     height: 155,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: const [
+                      children: [
                         _PopularProductCard(
                           name: 'Teff',
                           assetPath: 'assets/images/teff.jpg',
+                          onTap: _openMarketsTab,
                         ),
-                        SizedBox(width: 12),
+                        const SizedBox(width: 12),
                         _PopularProductCard(
                           name: 'Maize',
                           assetPath: 'assets/images/maize.jpg',
+                          onTap: _openMarketsTab,
                         ),
-                        SizedBox(width: 12),
+                        const SizedBox(width: 12),
                         _PopularProductCard(
                           name: 'Wheat',
                           assetPath: 'assets/images/wheat.jpg',
+                          onTap: _openMarketsTab,
                         ),
                       ],
                     ),
@@ -307,15 +310,20 @@ class _QuickActionCard extends StatelessWidget {
 class _PopularProductCard extends StatelessWidget {
   final String name;
   final String assetPath;
+  final VoidCallback onTap;
 
   const _PopularProductCard({
     required this.name,
     required this.assetPath,
+    required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
       width: 112,
       decoration: BoxDecoration(
         color: Colors.white,
@@ -359,6 +367,7 @@ class _PopularProductCard extends StatelessWidget {
           ),
         ],
       ),
+    ),
     );
   }
 }
